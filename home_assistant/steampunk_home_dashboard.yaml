@@ -1,0 +1,202 @@
+title: Home
+path: home
+icon: mdi:cog
+subview: false
+type: sections
+max_columns: 4
+badges: []
+cards:
+  - type: custom:mod-card
+    card_mod:
+      style: |
+        ha-card {
+          background: transparent;
+          box-shadow: none;
+          border: none;
+          padding: 0;
+        }
+        :host {
+          --steampunk-bg: url('/local/steampunk/steampunk-panel-bg.webp');
+        }
+        .card-content {
+          padding: 0 !important;
+        }
+        .steampunk-shell {
+          min-height: 100vh;
+          padding: 20px 14px 28px;
+          background-image:
+            linear-gradient(rgba(10, 8, 7, 0.40), rgba(10, 8, 7, 0.75)),
+            var(--steampunk-bg);
+          background-position: center top;
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-attachment: scroll;
+        }
+    card:
+      type: vertical-stack
+      cards:
+        - type: markdown
+          content: |
+            <div class="steampunk-shell">
+              <h1 style="
+                margin: 0 0 0.15rem;
+                font-family: 'Cinzel Decorative', serif;
+                letter-spacing: 0.08em;
+                color: #e0b16d;
+                text-shadow: 0 0 8px rgba(0,0,0,0.8);
+                font-size: 2rem;
+              ">Aether Control Deck</h1>
+              <p style="
+                margin: 0 0 1rem;
+                color: #c6b08a;
+                font-size: 0.95rem;
+              ">Home Lighting & Atmospherics</p>
+            </div>
+
+        - type: grid
+          title: Lighting Groups
+          columns: 2
+          square: false
+          cards:
+            - type: custom:button-card
+              entity: light.kitchen_lights
+              name: Kitchen Lights
+              icon: mdi:ceiling-light-multiple
+              show_state: true
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+              styles:
+                card:
+                  - border-radius: 18px
+                  - padding: 16px
+                  - background: "linear-gradient(160deg, rgba(59,38,26,0.95), rgba(22,16,13,0.95))"
+                  - border: 1px solid rgba(224,177,109,0.45)
+                  - box-shadow: 0 0 16px rgba(0,0,0,0.45)
+                name:
+                  - color: "#e4c08a"
+                  - font-weight: 700
+                state:
+                  - color: "#c9bca6"
+                icon:
+                  - color: "#e4c08a"
+              state:
+                - value: "on"
+                  styles:
+                    card:
+                      - box-shadow: 0 0 18px rgba(223, 173, 84, 0.6)
+                    icon:
+                      - color: "#ffcf7e"
+            - type: custom:button-card
+              entity: light.breakfast_lights
+              name: Breakfast Lights
+              icon: mdi:ceiling-light-multiple
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.lounge_lights
+              name: Lounge Lights
+              icon: mdi:chandelier
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.stair_lights
+              name: Stair Lights
+              icon: mdi:stairs
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.office_lights
+              name: Office Lights
+              icon: mdi:desk-lamp
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.entrance_lights
+              name: Entrance Lights
+              icon: mdi:coach-lamp
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.outside_lights
+              name: Outside Lights
+              icon: mdi:outdoor-lamp
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+
+        - type: grid
+          title: Single Lights
+          columns: 3
+          square: false
+          cards:
+            - type: custom:button-card
+              entity: light.garage_light
+              name: Garage Light
+              icon: mdi:garage-variant
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.lounge_sideboard_light
+              name: Lounge Sideboard
+              icon: mdi:lamp
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: light.games_room_leds
+              name: Games Room LED's
+              icon: mdi:led-strip-variant
+              show_state: true
+              tap_action: { action: toggle }
+              hold_action: { action: more-info }
+
+        - type: grid
+          title: Atmospherics
+          columns: 2
+          square: false
+          cards:
+            - type: custom:button-card
+              entity: sensor.air_quality_index
+              name: Air quality
+              icon: mdi:air-filter
+              show_state: true
+              tap_action:
+                action: more-info
+              hold_action:
+                action: more-info
+            - type: custom:button-card
+              entity: sensor.carbon_dioxide
+              name: Carbon dioxide
+              icon: mdi:molecule-co2
+              show_state: true
+              tap_action: { action: more-info }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: sensor.humidity
+              name: Humidity
+              icon: mdi:water-percent
+              show_state: true
+              tap_action: { action: more-info }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: sensor.pm25
+              name: PM2.5
+              icon: mdi:blur
+              show_state: true
+              tap_action: { action: more-info }
+              hold_action: { action: more-info }
+            - type: custom:button-card
+              entity: sensor.temperature
+              name: Temperature
+              icon: mdi:thermometer
+              show_state: true
+              tap_action: { action: more-info }
+              hold_action: { action: more-info }
